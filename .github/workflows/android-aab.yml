@@ -31,6 +31,8 @@ jobs:
           cp -R assets android/app/src/main/assets/
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build release bundle
         working-directory: android
         run: gradle bundleRelease
