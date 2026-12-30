@@ -24,7 +24,7 @@ button{border:0;border-radius:15px;padding:14px 28px;background:linear-gradient(
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mount=document.querySelector('#game'), countEl=document.querySelector('#count'),scoreEl=document.querySelector('#score'),waveEl=document.querySelector('#wave'),overlay=document.querySelector('#overlay');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b7c8);scene.fog=new THREE.Fog(0x91b7c8,32,100);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,8,13);camera.lookAt(0,0,-5);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,8,13);camera.lookAt(0,0,-5);\nfunction fitRoadToScreen(){const aspect=innerWidth/innerHeight;camera.aspect=aspect;const needed=2*Math.atan(6.4/(18*aspect))*180/Math.PI;camera.fov=Math.max(58,Math.min(88,needed));camera.updateProjectionMatrix()}fitRoadToScreen();
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd9edff,0x354333,2));const sun=new THREE.DirectionalLight(0xfff1d6,3);sun.position.set(-7,14,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
@@ -53,5 +53,5 @@ for(let g of gates){g.position.z+=dt*speed;if(Math.abs(g.position.z-4)<.55&&Math
 for(let o of obstacles){o.position.z+=dt*speed;if(Math.abs(o.position.z-4)<.7&&Math.abs(o.position.x-playerX)<1.1){units=Math.max(0,units-1);formation();o.position.z=1000;if(!units)end()}}obstacles=obstacles.filter(o=>o.position.z<100);
 }
 camera.position.x+=(playerX*.14-camera.position.x)*dt*2;camera.lookAt(playerX*.12,0,-5);renderer.render(scene,camera)}requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+addEventListener('resize',()=>{fitRoadToScreen();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
 </script></body></html>
