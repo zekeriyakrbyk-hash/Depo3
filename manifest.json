@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Depo3 - 3D Squad Run",
+  "short_name": "Depo3",
+  "description": "Bağımsız 3D birlik aksiyon oyunu",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101923",
+  "theme_color": "#101923",
+  "icons": [
+    {"src":"./assets/icons/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
