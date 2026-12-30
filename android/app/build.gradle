@@ -1,4 +1,10 @@
 plugins { id 'com.android.application' }
+
+def signingStoreFile = System.getenv('ANDROID_KEYSTORE_FILE')
+def signingStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def signingKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def signingKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+
 android {
     namespace 'com.depo3.game'
     compileSdk 35
@@ -8,6 +14,23 @@ android {
         targetSdk 35
         versionCode 1
         versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            if (signingStoreFile && signingStorePassword && signingKeyAlias && signingKeyPassword) {
+                storeFile file(signingStoreFile)
+                storePassword signingStorePassword
+                keyAlias signingKeyAlias
+                keyPassword signingKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingStoreFile && signingStorePassword && signingKeyAlias && signingKeyPassword) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 }
 dependencies {
