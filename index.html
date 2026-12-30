@@ -18,7 +18,7 @@ button{border:0;border-radius:15px;padding:14px 28px;background:linear-gradient(
 </head>
 <body><div id="game"></div>
 <div id="hud"><div class="pill">🪖 Birlik: <span id="count">3</span></div><div class="pill">⭐ <span id="score">0</span></div><div class="pill">DALGA <span id="wave">1</span></div></div>
-<div id="hint">Geniş iki şeritli yol • Sürükle ve manevra yap • Otomatik ateş</div>
+<div id="hint">Ortalanmış, ufka doğru daralan iki şeritli yol • Sürükle ve manevra yap</div>
 <div id="overlay"><div class="panel"><h1>DEPO3</h1><p>3D İki Şeritli Birlik Hücumu<br>Geniş iki şeritli yolda birliğini yönet; kapılardan asker kazan, engellerden kaç ve zombi dalgalarına karşı otomatik ateş et.</p><button id="start">OYUNA BAŞLA</button><div class="small">Bağımsız WebGL oyunu · Unity kullanılmaz</div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -30,8 +30,8 @@ scene.add(new THREE.HemisphereLight(0xd9edff,0x354333,2));const sun=new THREE.Di
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const roadMat=mat(0x303b43),laneMat=mat(0xe2d6a6),green=mat(0x526b50),soldierMat=mat(0x304f79),skin=mat(0xd5a47b),black=mat(0x17212b),zMat=mat(0x688b65),gold=mat(0xf4c542,.35,.55),blue=mat(0x25b8e6,.3,.2);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(15,180),green);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.13,-55);floor.receiveShadow=true;scene.add(floor);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(11,180),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,-.1,-55);road.receiveShadow=true;scene.add(road);
-for(let z=5;z>-125;z-=8){let d=new THREE.Mesh(new THREE.BoxGeometry(.11,.025,3.2),laneMat);d.position.set(0,-.065,z);scene.add(d)}\nfor(const x of [-5.25,5.25]){let edge=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,180),laneMat);edge.position.set(x,-.055,-55);scene.add(edge)}
+const roadGeo=new THREE.BufferGeometry();const roadVerts=new Float32Array([-5.5,-.1,10, 5.5,-.1,10, .65,-.1,-125, -.65,-.1,-125]);roadGeo.setAttribute('position',new THREE.BufferAttribute(roadVerts,3));roadGeo.setIndex([0,2,1,0,3,2]);roadGeo.computeVertexNormals();const road=new THREE.Mesh(roadGeo,roadMat);road.receiveShadow=true;scene.add(road);
+function makeRoadLine(xNear,xFar,width){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([xNear-width/2,-.065,10,xNear+width/2,-.065,10,xFar+width/2,-.065,-125,xFar-width/2,-.065,-125],3));geo.setIndex([0,2,1,0,3,2]);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,laneMat);scene.add(mesh)}makeRoadLine(0,0,.1);makeRoadLine(-5.48,-.64,.12);makeRoadLine(5.48,.64,.12);
 // city blocks
 for(let z=2;z>-115;z-=12)for(const side of [-1,1]){let h=4+Math.random()*9,w=2+Math.random()*2.2;let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,5+Math.random()*3),mat([0x667783,0x887e72,0x596b76,0x9a8c78][Math.floor(Math.random()*4)]));b.position.set(side*(6+Math.random()*2),h/2-.1,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);for(let y=1.5;y<h-.5;y+=1.8)for(let xx=-w/2+.5;xx<w/2;xx+=1){let win=new THREE.Mesh(new THREE.BoxGeometry(.42,.65,.03),mat(0x9fc7d2,.3));win.position.set(b.position.x+xx,y,z+2.02);scene.add(win)}}
 const group=new THREE.Group();scene.add(group);let soldiers=[],bullets=[],enemies=[],gates=[],obstacles=[],running=false,units=3,score=0,wave=1,spawnZ=-18,fireClock=0,worldClock=0,dragX=null,playerX=0;
